@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vayeshev · estudo comentado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral+SC:wght@500;600&display=swap">
+<style>/* Layout: folhas A4 empilhadas; cada item = coluna de número | texto | margem de notas (como a folha de estudo com glosas laterais) */
+:root{
+  --paper:#fbfaf6; --desk:#e9e7e0; --ink:#1f2130; --muted:#5c5f70; --rule:#d6d3c8;
+  --techelet:#284a86; --gold:#8a6a22; --panel:#f1efe7; --v-in:#dfe6f3; --v-out:#f3eadb;
+  --f-body:"Spectral", Georgia, "Times New Roman", serif;
+  --f-sc:"Spectral SC", "Spectral", Georgia, serif;
+  --f-he:"Frank Ruhl Libre", "David", "Times New Roman", serif;
+  --s-0:.82rem; --s-1:.95rem; --s-2:1.06rem; --s-3:1.3rem; --s-4:1.9rem; --s-5:2.8rem;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#171a24; --desk:#0f1118; --ink:#e6e3da; --muted:#a3a5b2; --rule:#343849;
+  --techelet:#9db8ea; --gold:#d1b26a; --panel:#1f2330; --v-in:#26324b; --v-out:#3a3226; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#171a24; --desk:#0f1118; --ink:#e6e3da; --muted:#a3a5b2; --rule:#343849;
+  --techelet:#9db8ea; --gold:#d1b26a; --panel:#1f2330; --v-in:#26324b; --v-out:#3a3226; color-scheme:dark}
+
+body{background:var(--desk); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:24px}
+.book{display:flex; flex-direction:column; gap:28px; align-items:center}
+.sheet{background:var(--paper); width:100%; max-width:210mm; padding:18mm 16mm; box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.06); min-width:0}
+p{margin:0 0 .75em}
+i,em{font-style:italic}
+a{color:var(--techelet)}
+a:focus-visible{outline:2px solid var(--techelet); outline-offset:2px}
+h1,h2,h3{text-wrap:balance; font-weight:500; margin:0}
+
+/* Capa */
+.cover{display:flex; flex-direction:column; gap:18px; padding-block:26mm}
+.eyebrow{font-family:var(--f-sc); letter-spacing:.06em; color:var(--muted); font-size:var(--s-1); margin:0}
+h1{display:flex; flex-direction:column; gap:6px}
+.h1he{font-family:var(--f-he); font-size:var(--s-5); color:var(--techelet); line-height:1.15; font-weight:500}
+.h1pt{font-size:var(--s-4); font-style:italic; font-weight:400}
+.lead{font-size:var(--s-2); color:var(--muted); margin:0}
+.toc{display:flex; flex-wrap:wrap; gap:8px 22px; border-block:1px solid var(--rule); padding-block:12px; font-family:var(--f-sc); letter-spacing:.04em}
+.toc a{text-decoration:none}
+.howto{font-size:var(--s-1); max-width:62ch; margin:0}
+
+h2.plain{font-family:var(--f-sc); font-size:var(--s-3); letter-spacing:.05em; color:var(--techelet); margin-bottom:14px}
+#apres p, #apres li{max-width:68ch; font-size:var(--s-1)}
+
+/* Cabeçalho de capítulo */
+.ch-head{display:grid; grid-template-columns:1fr auto; align-items:end; gap:4px 16px; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:26px}
+.ch-head h2{font-family:var(--f-sc); font-size:var(--s-4); letter-spacing:.04em; grid-column:1; grid-row:1}
+.ch-sub{grid-column:1; margin:0; font-style:italic; color:var(--muted)}
+.ch-he{grid-column:2; grid-row:1 / span 2; font-family:var(--f-he); font-size:var(--s-5); color:var(--gold); line-height:1}
+
+/* Item */
+.item{display:grid; grid-template-columns:4.2rem minmax(0,1fr) 13.5rem; gap:0 18px; padding-block:18px; border-top:1px solid var(--rule)}
+.item:first-of-type{border-top:0}
+.num{display:flex; flex-direction:column; align-items:flex-start; gap:2px; position:sticky; top:12px; align-self:start}
+.num .he{font-family:var(--f-he); font-size:var(--s-3); color:var(--gold); direction:rtl}
+.num .pt{font-family:var(--f-sc); font-size:var(--s-0); letter-spacing:.08em; color:var(--muted)}
+.src-new{color:var(--techelet); font-size:var(--s-1)}
+.main{min-width:0; display:flex; flex-direction:column; gap:14px}
+.lbl{font-family:var(--f-sc); font-size:var(--s-0); letter-spacing:.12em; color:var(--techelet); margin-bottom:6px}
+
+.ari{background:var(--panel); padding:14px 16px 10px; border-radius:2px}
+.pair{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:18px}
+.pt-text p{font-size:var(--s-2); line-height:1.58; font-weight:500}
+.pt-text em{font-weight:500}
+.he-text{font-family:var(--f-he); font-size:1.04rem; line-height:1.75; color:var(--muted); border-inline-start:1px solid var(--rule); padding-inline-start:14px}
+.he-text p{margin:0 0 .6em}
+.srcref{font-family:var(--f-sc); font-size:var(--s-0); letter-spacing:.05em; color:var(--muted); margin:6px 0 0}
+
+.op p{font-size:var(--s-1); line-height:1.66; text-align:justify; hyphens:auto; max-width:70ch}
+.op p + p{text-indent:1.4em}
+.dibur{font-family:var(--f-sc); font-weight:600; letter-spacing:.02em; color:var(--ink)}
+.dibur::after{content:" —"; color:var(--muted)}
+.op em{font-style:italic}
+
+sup.nref{font-size:.68em; line-height:0}
+sup.nref a{text-decoration:none; font-family:var(--f-sc); color:var(--gold); padding:0 1px}
+
+/* Notas laterais */
+.notes{min-width:0; display:flex; flex-direction:column; gap:10px; font-size:var(--s-0); line-height:1.5; color:var(--muted); border-inline-start:1px solid var(--rule); padding-inline-start:12px; align-self:start}
+.notes:empty{border:0}
+.note b{font-family:var(--f-sc); color:var(--gold); margin-inline-end:4px}
+.note:target{background:var(--panel); outline:1px solid var(--gold); outline-offset:3px}
+.note strong{color:var(--ink); font-weight:600}
+
+/* Tabelas */
+.tw{overflow-x:auto; max-width:100%}
+table{border-collapse:collapse; width:100%; font-size:var(--s-0); font-variant-numeric:tabular-nums}
+th,td{text-align:left; padding:6px 8px; border-bottom:1px solid var(--rule); vertical-align:top}
+th{font-family:var(--f-sc); font-weight:600; letter-spacing:.05em; color:var(--techelet); border-bottom:1.5px solid var(--ink)}
+table.lv td,table.lv th{text-align:center}
+table.lv td:first-child,table.lv th:first-child{text-align:left}
+table.lv td em{display:inline-block; background:var(--v-in); padding:1px 6px; border-radius:2px}
+
+/* Figuras */
+.fig{margin:6px 0 0; border:1px solid var(--rule); padding:12px 14px}
+.fig figcaption{font-size:var(--s-1); margin-bottom:8px}
+.fig figcaption .lbl{display:inline; margin-inline-end:8px}
+.figcap{font-size:var(--s-0); color:var(--muted); font-style:italic; margin:8px 0 0}
+.grid5 td{white-space:nowrap}
+.bar{display:inline-block; height:8px; width:calc(var(--w) * .7); max-width:70px; background:var(--techelet); margin-inline-end:8px; vertical-align:middle; opacity:.75}
+.fig svg{width:100%; min-width:520px; height:auto; display:block}
+.fig svg .v-in{fill:var(--v-in); stroke:var(--techelet); stroke-width:1}
+.fig svg .v-out{fill:var(--v-out); stroke:var(--gold); stroke-width:1; stroke-dasharray:4 3}
+.fig svg .t-h{fill:var(--ink); font:600 14px var(--f-sc); letter-spacing:.04em}
+.fig svg .t-v{fill:var(--ink); font:600 13px var(--f-body)}
+.fig svg .t-l{fill:var(--muted); font:italic 12px var(--f-body)}
+.fig svg .t-s{fill:var(--muted); font:12px var(--f-body)}
+.fig svg.yod{min-width:0; max-width:620px}
+.fig svg .yod-body{fill:var(--techelet)}
+.fig svg .yod-kotz{fill:var(--gold)}
+.fig svg .ring{fill:none; stroke:var(--gold); stroke-width:1; stroke-dasharray:3 3}
+.fig svg .lead{stroke:var(--gold); stroke-width:1}
+.fig svg .lead2{stroke:var(--muted); stroke-width:1}
+.fig svg .t-k{fill:var(--gold); font:600 14px var(--f-sc); letter-spacing:.03em}
+.fig svg .t-he{fill:var(--techelet); font:500 40px var(--f-he)}
+.fig svg .cut{stroke:var(--techelet); stroke-width:2}
+
+/* Tela estreita */
+@media (max-width:760px){
+  .sheet{padding:22px 18px}
+  .item{grid-template-columns:minmax(0,1fr); gap:10px}
+  .num{position:static; flex-direction:row; align-items:baseline; gap:10px}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .he-text{border-inline-start:0; padding-inline-start:0; border-top:1px solid var(--rule); padding-top:10px}
+  .notes{border-inline-start:2px solid var(--rule)}
+  .ch-he{font-size:var(--s-4)}
+  .h1he{font-size:2.2rem}
+}
+
+/* Impressão / PDF */
+@page{size:A4; margin:16mm 14mm 18mm}
+@media print{
+  :root{--paper:#fff; --desk:#fff; --ink:#111; --muted:#444; --panel:#f3f2ee}
+  body{padding:0; background:#fff; font-size:10.5pt}
+  .book{gap:0}
+  .sheet{box-shadow:none; padding:0; max-width:none; break-before:page}
+  .sheet:first-child{break-before:auto}
+  .num{position:static; flex-direction:column; align-items:flex-start; gap:2px}
+  .item{grid-template-columns:3.6rem minmax(0,1fr) 11.5rem; break-inside:auto}
+  .ari,.fig,.note,tr{break-inside:avoid}
+  .toc{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.subt{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; margin:0; font-style:italic; color:var(--muted); font-size:var(--s-1)}
+.he-s{font-family:var(--f-he); font-style:normal; color:var(--gold)}
+.srcline{font-family:var(--f-sc); font-size:var(--s-0); letter-spacing:.05em; color:var(--muted); margin:-12px 0 8px}
+sup.op-m{font-family:var(--f-he); font-size:.72em; line-height:0; color:var(--gold); font-weight:700; padding:0 1px}
+sup.op-m a{color:inherit; text-decoration:none}
+.opl{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
+.opl li{display:grid; grid-template-columns:1.8rem minmax(0,1fr); gap:10px; align-items:start}
+.op-b{font-family:var(--f-he); font-weight:700; font-size:1.05rem; color:var(--gold); text-decoration:none; text-align:center; border:1px solid var(--rule); border-radius:2px; line-height:1.6}
+.opl li:target .op-c{background:var(--panel); outline:1px solid var(--gold); outline-offset:4px}
+.op-c p{margin:0 0 .55em}
+.op-c p + p{text-indent:1.4em}
+.op .dibur{display:inline}
+.cont{font-style:italic; color:var(--muted)}
+.key{margin:4px 0 0; border:1px solid var(--rule); padding:12px 14px}
+.key figcaption{font-size:var(--s-1); margin-bottom:8px}
+.key figcaption .lbl{display:inline; margin-inline-end:8px}
+.keyt td.c{font-family:var(--f-he); color:var(--gold); text-align:center; white-space:nowrap}
+.fig svg{min-width:0}
+.colophon{font-size:var(--s-0); color:var(--muted); border-top:1px solid var(--rule); padding-top:10px; margin-top:18px}
+
+.hp p{font-size:var(--s-1); line-height:1.68; text-align:justify; hyphens:auto; max-width:70ch; margin:0 0 .7em}
+.hp p + p{text-indent:1.4em}
+.hp-t{font-style:normal; color:var(--techelet); font-family:var(--f-sc); letter-spacing:.02em; margin-bottom:8px}
+.hp-ch{font-family:var(--f-sc); font-size:var(--s-3); color:var(--ink); margin:26px 0 4px; display:flex; gap:12px; align-items:baseline; border-bottom:1px solid var(--rule); padding-bottom:6px}
+.hp-lead{max-width:70ch; margin:8px 0 6px 5.6rem}
+.hp-lead p{font-size:var(--s-1); line-height:1.66}
+.hp-quote{font-style:italic; color:var(--muted)}
+.op-intro{border-left:2px solid var(--gold);padding-left:12px;margin:0 0 14px}
+.op-intro p{font-size:var(--s-1);line-height:1.66;margin:0 0 .6em;max-width:70ch}
+.dh{font-family:var(--f-sc); font-weight:600; color:var(--techelet)}
+.qa-list{display:flex; flex-direction:column}
+.qa-row{display:grid; grid-template-columns:2.4rem minmax(0,15rem) minmax(0,1fr); gap:4px 16px; padding:9px 0; border-bottom:1px solid var(--rule); font-size:var(--s-1); line-height:1.55}
+.qa-n{font-family:var(--f-sc); color:var(--gold); font-variant-numeric:tabular-nums}
+.qa-t b{font-weight:600}
+.qa-t i{color:var(--muted)}
+.qa-t .he-s{display:block}
+.qa-q{font-style:italic}
+.qa-ref{font-family:var(--f-sc); font-size:var(--s-0); color:var(--techelet); white-space:nowrap; margin-inline-start:4px}
+.qa-ref::before{content:"→ "}
+.qa-note{font-size:var(--s-0); color:var(--muted); margin:10px 0 0; max-width:70ch}
+.qa-notes{margin-top:22px; border-top:1px solid var(--rule); padding-top:10px; display:flex; flex-direction:column; gap:8px; font-size:var(--s-0); color:var(--muted)}
+.qa-notes .note b{font-family:var(--f-sc); color:var(--gold); margin-inline-end:4px}
+.qa-end{text-align:center; font-family:var(--f-sc); color:var(--muted); margin-top:20px}
+@media (max-width:760px){ .qa-row{grid-template-columns:2rem minmax(0,1fr)} .qa-a{grid-column:2} .hp-lead{margin-left:0} }
+@media print{ .qa-row{break-inside:avoid} .hp-ch{break-after:avoid} }
+
+
+/* Estudo comentado: passos do argumento, citações e blocos de comentário */
+.lead-p{font-size:var(--s-2); color:var(--muted); max-width:68ch; margin:0 0 18px}
+.lead-p b{font-family:var(--f-sc); font-weight:600; color:var(--techelet); letter-spacing:.03em}
+.block{margin:22px 0 0}
+.prose + .tw, .tw + .prose{margin-top:14px}
+.tw + .prose p{margin-top:14px}
+.block > .lbl{border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:12px}
+.prose p, .prose li{font-size:var(--s-1); line-height:1.66; max-width:72ch}
+.prose ul,.prose ol{padding-inline-start:1.3em; margin:0 0 .8em}
+.prose li{margin-bottom:.45em}
+.prose li strong, .prose p strong{font-weight:600}
+.step{display:grid; grid-template-columns:3.2rem minmax(0,1fr); gap:0 16px; padding-block:12px; border-top:1px solid var(--rule)}
+.step:first-of-type{border-top:0}
+.step .sn{font-family:var(--f-sc); font-size:var(--s-3); color:var(--gold); line-height:1.2; font-variant-numeric:tabular-nums}
+.step .sb{min-width:0; display:flex; flex-direction:column; gap:10px}
+.step .sb p{font-size:var(--s-1); line-height:1.66; text-align:justify; hyphens:auto; max-width:72ch; margin:0}
+.step .st{font-family:var(--f-sc); font-weight:600; letter-spacing:.02em; color:var(--ink)}
+.step ul{margin:0; padding-inline-start:1.2em; font-size:var(--s-1)}
+.quote{background:var(--panel); padding:12px 16px; border-radius:2px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:center; margin:0}
+.quote .q-pt{font-size:var(--s-2); font-style:italic; line-height:1.5; margin:0}
+.quote .q-he{font-family:var(--f-he); font-size:1.12rem; line-height:1.7; color:var(--techelet); margin:0; border-left:1px solid var(--rule); padding-left:14px}
+.subhead{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 16px; margin:30px 0 12px; border-bottom:1.5px solid var(--ink); padding-bottom:6px}
+.subhead h3{font-family:var(--f-sc); font-size:var(--s-3); letter-spacing:.03em; margin:0}
+.subhead .he{font-family:var(--f-he); font-size:var(--s-3); color:var(--gold)}
+td.he,th.he{font-family:var(--f-he); font-size:1.02rem; color:var(--techelet); white-space:nowrap}
+td.num{font-family:var(--f-sc); color:var(--gold); white-space:nowrap}
+.sheet h3.blockh{font-family:var(--f-sc); font-size:var(--s-2); letter-spacing:.04em; color:var(--techelet); margin:26px 0 10px}
+.colophon{font-size:var(--s-0); color:var(--muted); border-top:1px solid var(--rule); padding-top:10px; margin-top:18px}
+@media (max-width:760px){
+  .quote{grid-template-columns:minmax(0,1fr)}
+  .quote .q-he{border-left:0; padding-left:0; border-top:1px solid var(--rule); padding-top:8px}
+  .step{grid-template-columns:2.2rem minmax(0,1fr); gap:0 10px}
+  td.he{white-space:normal}
+}
+@media print{.quote,.step{break-inside:avoid} .subhead{break-after:avoid}}
+</style>
+</head>
+<body>
+<nav class="site-nav" style="max-width:210mm;margin:0 auto 12px;font-family:'Spectral SC',Georgia,serif;letter-spacing:.05em"><a href="../../" style="color:inherit;text-decoration:none">← Arquivo · início</a></nav>
+<main class="book">
+<div class="sheet cover">
+  <p class="eyebrow">Parashat Vayeshev · Rabash, com o <i>Zohar</i> e a aula de Laitman</p>
+  <h1><span lang="he" dir="rtl" class="h1he">וַיֵּשֶׁב</span><span class="h1pt">Vayeshev · Jacó se estabeleceu</span></h1>
+  <p class="lead">Gn 37:1 a 40:23 — estudo comentado a partir da coletânea de fontes da Bnei Baruch e do artigo de Rabash "Vayeshev Ya'akov" (1985)</p>
+  <nav class="toc"><a href="#como-ler">Como ler</a><a href="#p1">1 · Jacó quis sossego</a><a href="#p2">2 · Por que os irmãos odeiam José</a><a href="#p3">3 · &quot;Muitos são os males do justo&quot; (artigo 12, 1985)</a><a href="#p4">4 · O sonho dos feixes</a><a href="#p5">5 · &quot;Procuro os meus irmãos&quot;</a><a href="#p6">6 · Na aula de Laitman (21/12/2024)</a></nav>
+  <p class="howto"><b>Como ler.</b> Cada parte abre com a tese. Segue o argumento em passos numerados, na ordem da fonte; as passagens-chave aparecem em painel, com a tradução à esquerda e o hebraico à direita. Fecham cada parte o comentário e, onde o inglês do Kabbalah Media diverge do hebraico, a nota de cotejo.</p>
+  <p class="howto"><b>Escopo.</b> Não é tradução integral: as fontes vêm em paráfrase, com citações breves do original. Textos-base na biblioteca digital Kabbalah Media: a coletânea <a href="https://kabbalahmedia.info/he/likutim/vuJCTjWF"><i>Parashat Vayeshev</i></a> (20/12/2024) e o <a href="https://kabbalahmedia.info/he/sources/lUHtRZ42">artigo 12 de Rabash (1985)</a>. O texto da porção, com tradução e áudio, está na <a href="/parashat/vayeshev/">página de Vayeshev</a>. Versão para impressão: <a href="vayeshev-estudo.pdf">PDF</a>.</p>
+</div>
+<div class="sheet"><section class="chapter" id="como-ler"><header class="ch-head"><h2>Como ler</h2></header>
+<div class="prose"><p>A porção Vayeshev (Gn 37:1 a 40:23) abre a história de José. O <em>Pri Chacham</em> de Baal HaSulam não comenta esta porção; o estudo segue por isso a coletânea de fontes que a Bnei Baruch preparou para as aulas de 20 e 21 de dezembro de 2024, <em>Likutei mekubalim: Parashat Vayeshev</em>. São sete trechos de Rabash em três blocos: "Jacó se estabeleceu", "O sonho de José" e "José e os irmãos". O centro do estudo é o artigo de Rabash que dá nome à porção, <em>Vayeshev Ya'akov be-eretz megurei aviv</em> (1985, nº 12), lido inteiro, na ordem do argumento.</p></div>
+<section class="block prose"><div class="lbl">As fontes</div><div class="tw"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Fonte</th>
+<th>Versículos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">1–2</td>
+<td>Rabash, <em>Notas</em> 378 e 675</td>
+<td>Gn 37:1–3</td>
+</tr>
+<tr>
+<td class="num">3</td>
+<td>Rabash, artigo 12 (1985), com o <em>Zohar</em>, Vayeshev, item 11</td>
+<td>Gn 37:1; Sl 34:20</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td>Rabash, <em>Carta</em> 59 e <em>Notas</em> 938</td>
+<td>Gn 37:7</td>
+</tr>
+<tr>
+<td class="num">5</td>
+<td>Rabash, artigo 3 (1984), "Amor dos amigos – 1"</td>
+<td>Gn 37:15–17</td>
+</tr>
+<tr>
+<td class="num">6</td>
+<td>Laitman, aula de 21/12/2024</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="block prose"><div class="lbl">Termos</div><ul>
+<li><strong>Linhas.</strong> Direita (<em>chessed</em>, bondade), esquerda (<em>gevurá</em>, rigor) e a linha do meio, que decide entre as duas. No texto, Abraão é a direita, Isaac a esquerda e Jacó a linha do meio.</li>
+<li><strong>Tiferet e Yesod.</strong> Duas linhas do meio em alturas diferentes: Tiferet, acima do peito (<em>chazé</em>), decide entre Chessed e Gevurá; Yesod, abaixo do peito, decide entre Netzach e Hod. Jacó é Tiferet; José é Yesod.</li>
+<li><strong><em>Ra'ot</em>.</strong> "Males", "aflições". O Kabbalah Media traduz <em>afflictions</em>. Rabash lê a palavra como o próprio <em>yetzer ha-ra</em>, a inclinação má, e não como sofrimentos externos.</li>
+</ul><p><strong>Observação.</strong> Não é tradução integral. Os textos vêm em paráfrase, com citações breves do hebraico; cada citação foi conferida com a tradução inglesa do Kabbalah Media. Onde o inglês diverge do sentido, o estudo anota e mantém a leitura do hebraico.</p></section>
+</section></div>
+<div class="sheet"><section class="chapter" id="p1"><header class="ch-head"><h2>Jacó quis sossego</h2><p class="ch-sub">Parte 1 · Gn 37:1–2</p></header>
+<p class="lead-p"><strong>Tese.</strong> "Jacó se estabeleceu" é a linha do meio que vem corrigir a esquerda. O sossego que ele pede não é descanso: é querer, já neste mundo, receber com intenção de dar. Isso ainda não está ao seu alcance, e por isso "saltou sobre ele a agitação de José".</p>
+<section class="block prose"><div class="lbl">O argumento</div><div class="step"><div class="sn">1</div><div class="sb"><p><span class="st">A pergunta do versículo.</span>  <em>Va-yeshev Ya'akov be-eretz megurei aviv be-eretz Kena'an</em> (וַיֵּשֶׁב יַעֲקֹב בְּאֶרֶץ מְגוּרֵי אָבִיו), "Jacó se estabeleceu na terra das peregrinações de seu pai, na terra de Canaã" (Gn 37:1). Por que "de seu pai", Isaac, e não "de seus pais"?</p></div></div><div class="step"><div class="sn">2</div><div class="sb"><p><span class="st">A resposta de Rabash (Notas 378).</span>  Jacó é a linha do meio, cuja função é corrigir a esquerda, chamada "o temor de Isaac". A direita ele não tem o que corrigir, porque a linha do meio já pende para a bondade. Por isso ele vem morar justamente "no lugar de Isaac", o rigor, para adoçá-lo com a misericórdia.</p><figure class="quote"><p class="q-pt">Jacó é o aspecto da linha do meio</p><p class="q-he" dir="rtl" lang="he">יעקב הוא בחינת קו אמצעי</p></figure></div></div><div class="step"><div class="sn">3</div><div class="sb"><p><span class="st">Rashi e o sossego.</span>  Rashi comenta: Jacó quis morar em tranquilidade, e "saltou sobre ele a agitação de José". O Santo diz: não basta aos justos o que lhes está preparado no mundo vindouro, e ainda querem sossego neste mundo?</p></div></div><div class="step"><div class="sn">4</div><div class="sb"><p><span class="st">A objeção.</span>  Os sábios dizem muitas vezes "feliz és neste mundo e bem te irá no mundo vindouro". Então por que o sossego neste mundo seria pedir demais?</p></div></div><div class="step"><div class="sn">5</div><div class="sb"><p><span class="st">A solução (Notas 675).</span>  "Este mundo" é a Malchut, recipiente de receber; "o mundo vindouro" é a Biná, recipiente de dar. Os justos já trabalham com os recipientes de dar, com intenção de dar; querem agora também receber com intenção de dar. Isso é a "agitação de José": a linha do meio de Netzach, Hod e Yesod, que ainda não chegou ao Yesod revelado.</p><figure class="quote"><p class="q-pt">não lhes basta ocupar-se com os recipientes de dar</p><p class="q-he" dir="rtl" lang="he">לא דיין שהם עוסקים בכלים דהשפעה</p></figure></div></div></section>
+<section class="block prose"><div class="lbl">Comentário</div><p>A leitura vira o sentido comum de Rashi pelo avesso. O "sossego neste mundo" não é conforto: é o grau mais alto do trabalho, receber o prazer que o Criador quer dar, sem que a recepção quebre a intenção. Jacó (Tiferet, acima do peito) tem o mundo vindouro; José (Yesod, abaixo) é o canal pelo qual a luz se revela embaixo. Por isso o pedido de Jacó desencadeia a história de José.</p></section>
+</section></div>
+<div class="sheet"><section class="chapter" id="p2"><header class="ch-head"><h2>Por que os irmãos odeiam José</h2><p class="ch-sub">Parte 2 · Gn 37:3–4</p></header>
+<p class="lead-p"><strong>Tese.</strong> A esquerda pode conviver com a direita, mas não com a linha do meio, que a subjuga. Por isso "os que estão presos à esquerda" querem anular Jacó e José, as duas linhas do meio.</p>
+<section class="block prose"><div class="lbl">O argumento</div><div class="step"><div class="sn">1</div><div class="sb"><p><span class="st">A revelação é embaixo.</span>  O principal da revelação é do peito para baixo, em Netzach, Hod e Yesod; e o principal ali é a linha do meio, o Yesod, que é José. Por isso <em>Ve-Yisrael ahav et Yosef</em> (וְיִשְׂרָאֵל אָהַב אֶת יוֹסֵף), "Israel amava José" (Gn 37:3).</p></div></div><div class="step"><div class="sn">2</div><div class="sb"><p><span class="st">Duas linhas do meio.</span>  Em cima, Tiferet decide entre Chessed e Gevurá; embaixo, Yesod decide entre Netzach e Hod.</p></div></div><div class="step"><div class="sn">3</div><div class="sb"><p><span class="st">O medo da esquerda.</span>  A esquerda luta com a direita sem precisar anulá-la, porque não a teme. Teme a linha do meio, que a anula. Daí o desejo de anular Tiferet e Yesod, Jacó e José.</p><figure class="quote"><p class="q-pt">da linha do meio, sim, têm medo</p><p class="q-he" dir="rtl" lang="he">מפני הקו האמצעי כן מפחדים</p></figure></div></div><div class="step"><div class="sn">4</div><div class="sb"><p><span class="st">Lea, Raquel e o trabalho de Jacó (Notas 378, continuação).</span>  Rashi diz que Jacó trabalhou para Labão só por Raquel. Lea é o "mundo oculto" (<em>alma de-itkasya</em>); Raquel, o "mundo revelado" (<em>alma de-itgalya</em>). Só Moisés andava pela "senda" oculta; os demais andam pelo "caminho", o caminho do rei, onde a bondade está revelada. Jacó trabalhou por Raquel para que as bondades se revelassem, e José, filho de Raquel, é esse Yesod revelado.</p></div></div></section>
+<section class="block prose"><div class="lbl">Comentário</div><p>A inveja dos irmãos não é tratada como defeito moral, mas como reação estrutural: a força do rigor sente a linha do meio como ameaça à sua existência. O ódio a José é o mesmo que, no plano de cima, se volta contra Jacó. Nota 378 fecha com "os justos não têm descanso", <em>yelchu me-chayil el chayil</em>, "vão de força em força" (Sl 84:8).</p></section>
+</section></div>
+<div class="sheet"><section class="chapter" id="p3"><header class="ch-head"><h2>&quot;Muitos são os males do justo&quot; (artigo 12, 1985)</h2><p class="ch-sub">Parte 3</p></header>
+<p class="lead-p"><strong>Tese.</strong> Os "males" do justo são a inclinação má que ele sente em si. Só quem a sente como mal pede ajuda; e a ajuda do Criador não é tirar o problema, é revelar a sua face, depois da qual não se volta atrás.</p>
+<section class="block prose"><div class="lbl">O argumento</div><div class="step"><div class="sn">1</div><div class="sb"><p><span class="st">O texto do Zohar.</span>  Rabash abre com o <em>Zohar</em> (Vayeshev, item 11): Rabi Chiya cita <em>Rabot ra'ot tzadik u-mi-kulam yatzilenu HaShem</em> (רַבּוֹת רָעוֹת צַדִּיק וּמִכֻּלָּם יַצִּילֶנּוּ ה׳), "muitos são os males do justo, e de todos o Senhor o livra" (Sl 34:20). O justo sofre muitos males para não se associar à inclinação má, e o Criador "deseja" esse homem e o livra de todos. Não está escrito "muitos para o justo", mas "muitos males, justo": quem sofre muitos males é justo.</p></div></div><div class="step"><div class="sn">2</div><div class="sb"><p><span class="st">As quatro perguntas.</span> </p><ul>
+<li>Então quem não sofre muitos males não é justo?</li>
+<li>Por que, para não se associar à inclinação má, é preciso sofrer?</li>
+<li>O Criador só "deseja" e livra este homem? E os outros?</li>
+<li>Se os males o afastam da inclinação má, e o Criador o livra dos males, ele não voltará a ela, já que a causa se foi?</li>
+</ul></div></div><div class="step"><div class="sn">3</div><div class="sb"><p><span class="st">A inclinação cresce todo dia.</span>  Duas fontes do Talmud. Em Kidushin 30b, a inclinação do homem se fortalece contra ele cada dia e procura matá-lo; sem a ajuda do Criador, não a venceria. Em Suká 52a, Salomão a chama "inimigo": "se o teu inimigo tem fome, dá-lhe pão" (Pv 25:21). Rashi lê: cansa-a com a guerra da Torá, e ela "ficará em paz contigo".</p></div></div><div class="step"><div class="sn">4</div><div class="sb"><p><span class="st">O que é a inclinação má.</span>  É o essencial da criação, o que foi criado "do nada": o desejo de receber. Todo o trabalho do homem é inverter a natureza, para que todo o seu desejo seja dar. Pela natureza, só se trabalha para outro quando há recompensa que satisfaça o amor-próprio.</p><figure class="quote"><p class="q-pt">todo o trabalho do homem é inverter a sua natureza</p><p class="q-he" dir="rtl" lang="he">כל עבודת האדם היא, רק לעבוד להפוך מהטבע שלו</p></figure></div></div><div class="step"><div class="sn">5</div><div class="sb"><p><span class="st">A objeção do soldado.</span>  E os que dão a vida pela pátria sem pedir nada? Rabash responde em três passos. A importância da pátria também é natural: "a graça do lugar está sobre os seus moradores". Os voluntários contam voltar vivos, e poucos vão a uma morte certa. Mesmo esses têm uma recompensa: saber que serão lembrados como alguém acima do povo.</p></div></div><div class="step"><div class="sn">6</div><div class="sb"><p><span class="st">Por isso, recato.</span>  No serviço a Deus o homem deve "andar com recato", para que o olhar dos outros não lhe sirva de apoio. O apoio de fora existe e tem sua função ("do <em>lo lishmá</em> se chega ao <em>lishmá</em>"), mas não se pode ficar nele. Suká 45b: quem associa o nome do Céu a outra coisa é arrancado do mundo, porque está escrito "exceto ao Senhor somente".</p></div></div><div class="step"><div class="sn">7</div><div class="sb"><p><span class="st">Meio e fim.</span>  A diferença decisiva: o soldado entrega a vida como meio; se houvesse outra forma de salvar a pátria, escolheria essa. Na entrega ao Criador, a entrega é o próprio fim: anular o desejo de receber, que é o que faz de alguém uma criatura.</p><figure class="quote"><p class="q-pt">a entrega da vida é só meio, e não fim</p><p class="q-he" dir="rtl" lang="he">המסירות נפש היא רק אמצעי ולא מטרה</p></figure></div></div><div class="step"><div class="sn">8</div><div class="sb"><p><span class="st">Receber para dar.</span>  Quem chega a entregar-se para dar contentamento ao Criador vê o objetivo da criação, fazer bem às criaturas, e então quer receber o prazer: isso é "receber com intenção de dar". O inverso, dar tudo para poder receber, é "dar com intenção de receber". Baal HaSulam ensinava a imaginar a entrega como Rabi Akiva (Berachot 61b): "com toda a tua alma, mesmo que tome a tua alma; quando terei ocasião de cumpri-lo?" (Dt 6:5, <em>be-chol nafshechá</em>).</p></div></div><div class="step"><div class="sn">9</div><div class="sb"><p><span class="st">As respostas.</span>  (1) Justo é quem sente a inclinação como mal, porque ela o impede de se aproximar; quem não a sente ainda não chegou ao "reconhecimento do mal". (2) Se não a sente como mal, ela lhe parece boa, e por que se separaria dela? (3) O Criador "deseja" quem grita por ajuda, porque só ele tem um recipiente para a salvação. (4) A salvação não é como a deste mundo.</p></div></div><div class="step"><div class="sn">10</div><div class="sb"><p><span class="st">A quarta resposta.</span>  Nas "costas" (<em>achoráyim</em>), o tempo do ocultamento da face, o homem vê que o corpo não se anula diante do Criador "como uma vela diante de uma tocha". Estuda e não sente gosto; cumpre e não sente nada; tudo seco. Quando vê que a culpa é da inclinação, sente sobre si "muitos são os males do justo", lê o fim do versículo e grita, depois de ter feito tudo o que podia (Ec 9:10). Então vem a salvação: a revelação da face, como na Introdução ao TES (itens 54 e 56), "até que testemunhe sobre ele o que conhece os segredos que não voltará à sua tolice".</p><figure class="quote"><p class="q-pt">se não há costas, não há revelação da face</p><p class="q-he" dir="rtl" lang="he">אם אין אחוריים אין גילוי פנים</p></figure></div></div></section>
+<section class="block prose"><div class="lbl">Comentário</div><p>O artigo resolve a quarta pergunta, a mais difícil, mudando o que se entende por "livrar". Se livrar fosse tirar os males, ele voltaria à inclinação; mas a salvação é uma revelação da face, que muda o homem de modo definitivo. Os males tinham uma função só: dar lugar ao pedido. Por isso o artigo abre a porção de José: os males que caem sobre Jacó quando ele pede sossego são o que prepara a revelação.</p><p><strong>Cotejo.</strong> O Kabbalah Media verte <em>ra'ot</em> por <em>afflictions</em>, o que puxa para o sofrimento externo. Rabash identifica as <em>ra'ot</em> com a inclinação má; mantive "males".</p></section>
+</section></div>
+<div class="sheet"><section class="chapter" id="p4"><header class="ch-head"><h2>O sonho dos feixes</h2><p class="ch-sub">Parte 4 · Gn 37:5–8</p></header>
+<p class="lead-p"><strong>Tese.</strong> "Atar feixes" é atar todos os pensamentos e desejos num só nó: o de dar contentamento ao Criador. Isso exige calar as queixas e ver tudo como bem.</p>
+<section class="block prose"><div class="lbl">O argumento</div><div class="step"><div class="sn">1</div><div class="sb"><p><span class="st">O versículo.</span>  <em>Ve-hiné anachnu me'almim alumim be-toch ha-sadé</em> (וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלֻמִּים בְּתוֹךְ הַשָּׂדֶה), "e eis que atávamos feixes no meio do campo" (Gn 37:7). Rashi traduz pelo aramaico: "atando atados".</p></div></div><div class="step"><div class="sn">2</div><div class="sb"><p><span class="st">Omer, o feixe (Carta 59).</span>  O homem se faz <em>ilem</em>, mudo (mesma raiz de <em>alumim</em>): não abre a boca com queixas contra o Criador. Para ele, "tudo o que o Misericordioso faz é para o bem" (Berachot 60b). E "ata a si mesmo", pensamento e desejo, para que seja só pelo Céu. Atando todos os pensamentos num nó firme, com um só objetivo, chama-se <em>omer</em>.</p><figure class="quote"><p class="q-pt">ata num nó firme todos os seus pensamentos e desejos</p><p class="q-he" dir="rtl" lang="he">מקשר בקשר אמיץ את כל מחשבותיו ורצונותיו</p></figure></div></div><div class="step"><div class="sn">3</div><div class="sb"><p><span class="st">Um nó que brilha (Notas 938).</span>  <em>Omer</em> é ligação; o homem deve fazer a ligação com o Criador brilhar, "como safira e diamante". O mundo são seis dias e o sábado, sete sefirot, cada uma incluída nas outras; por isso os setenta anos da vida, cada ano com dez sefirot. Corrigida a ligação, chega-se à Torá, "liberdade do anjo da morte": <em>charut al ha-luchot</em>, "gravado nas tábuas" (Êx 32:16), que se lê <em>cherut</em>, "liberdade". Em separação, o homem é chamado "idólatra"; só ligado ao Criador se chama Israel, e só a Israel foi dada a Torá: <em>lo asa chen le-chol goy</em>, "não fez assim a nenhum povo" (Sl 147:20).</p></div></div></section>
+<section class="block prose"><div class="lbl">Comentário</div><p>O sonho que os irmãos odeiam é, nesta leitura, um programa de trabalho: os feixes dos irmãos se curvam ao de José porque o feixe de José é o nó de todos os desejos num só objetivo, o Yesod que reúne. A "mudez" não é resignação: é deixar de julgar o Criador pelo que se recebe.</p><p><strong>Cotejo.</strong> Na <em>Carta</em> 59, o hebraico diz <em>ve-omer et atzmo</em>, que joga com <em>omer</em>, "feixe": "e faz feixe de si mesmo", "ata a si mesmo". O inglês do Kabbalah Media traduz <em>and says that he</em>, como se <em>omer</em> fosse "dizer". Mantive "ata a si mesmo", que é o que o contexto pede.</p></section>
+</section></div>
+<div class="sheet"><section class="chapter" id="p5"><header class="ch-head"><h2>&quot;Procuro os meus irmãos&quot;</h2><p class="ch-sub">Parte 5 · Gn 37:15–17</p></header>
+<p class="lead-p"><strong>Tese.</strong> Quem se perde no caminho só volta a ele pelo amor dos amigos; e o afastamento dos irmãos, "partiram daqui", é o que leva ao exílio do Egito.</p>
+<section class="block prose"><div class="lbl">O argumento</div><div class="step"><div class="sn">1</div><div class="sb"><p><span class="st">O versículo.</span>  <em>Va-yimtza'ehu ish ve-hiné to'é ba-sadé... et achai anochi mevakesh</em> (אֶת אַחַי אָנֹכִי מְבַקֵּשׁ), "encontrou-o um homem, e eis que vagava pelo campo... procuro os meus irmãos" (Gn 37:15–16).</p></div></div><div class="step"><div class="sn">2</div><div class="sb"><p><span class="st">O campo.</span>  É o lugar de onde deve sair o sustento do mundo, com arar, semear e colher: <em>ha-zor'im be-dim'á be-riná yiktzoru</em>, "os que semeiam com lágrimas colherão com júbilo" (Sl 126:5); "o campo que o Senhor abençoou" (Gn 27:27).</p></div></div><div class="step"><div class="sn">3</div><div class="sb"><p><span class="st">Vagar.</span>  O <em>Baal HaTurim</em> lê "vagar" como desviar-se do caminho da razão: não saber o caminho verdadeiro, até pensar que nunca chegará.</p></div></div><div class="step"><div class="sn">4</div><div class="sb"><p><span class="st">A pergunta e a resposta.</span>  "Que procuras?" quer dizer "em que posso te ajudar?". "Procuro os meus irmãos": estando junto deles, num grupo onde há amor dos amigos, poderei subir pela estrada que leva à casa de Deus. Essa estrada é o caminho de dar, contra a nossa natureza; não há outro conselho senão o amor dos amigos.</p><figure class="quote"><p class="q-pt">não há outro conselho senão o amor dos amigos</p><p class="q-he" dir="rtl" lang="he">אין עצה אחרת, אלא אהבת חברים</p></figure></div></div><div class="step"><div class="sn">5</div><div class="sb"><p><span class="st">"Partiram daqui."</span>  Rashi: afastaram-se da fraternidade, não querem se ligar a ti. Isso levou Israel ao exílio do Egito; para sair dele, é preciso entrar num grupo que queira o amor dos amigos, e assim se chega à saída do Egito e à recepção da Torá.</p></div></div></section>
+<section class="block prose"><div class="lbl">Comentário</div><p>O trecho liga a porção ao seu fim histórico: a venda de José é o começo da descida ao Egito. Rabash lê o mesmo movimento por dentro: o exílio começa quando os irmãos "se retiram da fraternidade", e a redenção recomeça quando alguém "procura os irmãos".</p></section>
+</section></div>
+<div class="sheet"><section class="chapter" id="p6"><header class="ch-head"><h2>Na aula de Laitman (21/12/2024)</h2><p class="ch-sub">Parte 6</p></header>
+<p class="lead-p"><strong>Tese.</strong> A aula leu os trechos 5 e 6 da coletânea. Três pontos resumem a leitura de Laitman.</p>
+<section class="block prose"><div class="lbl">O argumento</div><div class="step"><div class="sn">1</div><div class="sb"><p><span class="st">A mudez é "receber com intenção de dar".</span>  Um aluno perguntou se calar as queixas seria só usar os recipientes de dar. Laitman respondeu que não: é o grau de receber com intenção de dar, em que os recipientes entram na qualidade de Biná e o que acontece "é tudo para o bem".</p></div></div><div class="step"><div class="sn">2</div><div class="sb"><p><span class="st">O grupo segura quem cai.</span>  Perguntado de onde vem a força para se manter no grupo quando alguém fraqueja, disse que isso depende da dezena: quem cai deve anular-se diante dela, e "a dezena tem de montar guarda", peça ele ajuda ou não.</p></div></div><div class="step"><div class="sn">3</div><div class="sb"><p><span class="st">Safira e diamante.</span>  As duas pedras são duas formas de ligação entre o homem e o Criador, "na linha direita e na linha esquerda": o homem se prepara como duas pedras preciosas.</p></div></div></section>
+<section class="block prose"><div class="lbl">Comentário</div><p>A transcrição inglesa avisa que vem da interpretação simultânea e pode ter imprecisões; por isso o estudo registra só as respostas que são claras, em paráfrase.</p></section>
+</section></div>
+</main>
+<script src="/assets/marcador.js" defer></script>
+</body>
+</html>
