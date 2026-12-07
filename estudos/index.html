@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudos da parashá</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Alegreya:ital,wght@0,400;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Mesma identidade da página das Parashiot: Alegreya + Frank Ruhl, azul profundo */
+:root{--bg:#f7f8fb;--ink:#1a2238;--muted:#5c6680;--rule:#d9dee9;--accent:#1f4e8c;--band:#e9eef7;
+--f-he:"Frank Ruhl Libre","Times New Roman",serif;--f-body:"Alegreya",Georgia,serif;--f-ui:"Alegreya Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#10141f;--ink:#e6e9f2;--muted:#9aa4bd;--rule:#2a3145;--accent:#8fb4ee;--band:#1d2538;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-inline:20px;padding-block:40px 64px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+h1{font-family:var(--f-ui);font-weight:700;font-size:2.2rem;line-height:1.1;margin:0}
+h1 span{display:block;font-weight:500;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.he{font-family:var(--f-he);direction:rtl;color:var(--accent)}
+.he-title{font-size:2.4rem;line-height:1}
+h2{font-family:var(--f-ui);font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:40px 0 0}
+ul{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--rule)}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:16px 14px;border-bottom:1px solid var(--rule);position:relative}
+li:hover,li:focus-within{background:var(--band)}
+li > a.main{position:absolute;inset:0}
+li > a.main:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.n{font-family:var(--f-ui);font-weight:700;font-size:1.15rem}
+.r{font-family:var(--f-ui);font-size:.9rem;color:var(--muted)}
+li .he{font-size:1.7rem;grid-row:span 2}
+.r a{position:relative;z-index:1;color:var(--accent)}
+.soon .n,.soon .he{opacity:.45}
+.pt{display:block;font-family:var(--f-body);font-style:italic;font-weight:400;font-size:.98rem;color:var(--accent)}
+.he-title small{display:block;font-family:var(--f-ui);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);direction:ltr;text-align:right;margin-top:6px}
+footer{color:var(--muted);font-family:var(--f-ui);font-size:.9rem;max-width:65ch;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="margin:0 0 10px;font-family:var(--f-ui);font-size:.9rem;color:var(--muted)"><a href="../" style="color:var(--accent);text-decoration:none">&larr; Arquivo de estudos</a> · <a href="/parashat/" style="color:var(--accent);text-decoration:none">Parashat</a></p>
+<header><h1>Estudos da parashá<span>Comentários à porção da semana, na ordem da Torá</span></h1><div class="he he-title">עִיּוּן בַּפָּרָשָׁה<small>Estudo da porção</small></div></header>
+
+<h2>Bereshit · Gênesis</h2>
+<ul>
+<li><a class="main" href="../pri-chacham/torah-23-vayetse/" aria-label="Vayetze, estudo comentado"></a><span class="n">Vayetze<span class="pt">Gn 28:10 – 32:3 · Baal HaSulam, <i>Pri Chacham</i>, com a aula de Laitman</span></span><span class="he">וַיֵּצֵא</span><span class="r">A escada, o ponto de Sião, Lea e Raquel · <a href="../pri-chacham/torah-23-vayetse/pri-chacham-torah-23-vayetse.pdf">PDF</a> · <a href="/parashat/vayetze/">texto da porção</a></span></li>
+<li><a class="main" href="vayeshev/" aria-label="Vayeshev, estudo comentado"></a><span class="n">Vayeshev<span class="pt">Gn 37:1 – 40:23 · Rabash, com o <i>Zohar</i> e a aula de Laitman</span></span><span class="he">וַיֵּשֶׁב</span><span class="r">Jacó quer sossego, os feixes de José, "procuro os meus irmãos" · <a href="vayeshev/vayeshev-estudo.pdf">PDF</a> · <a href="/parashat/vayeshev/">texto da porção</a></span></li>
+<li><a class="main" href="miketz/" aria-label="Miketz, estudo comentado"></a><span class="n">Miketz<span class="pt">Gn 41:1 – 44:17 · Rabash, com o <i>Zohar</i> · sábado de Chanucá</span></span><span class="he">מִקֵּץ</span><span class="r">José sai do poço, o grão no Egito, "quem vê e não vê", a luz de Chanucá · <a href="miketz/miketz-estudo.pdf">PDF</a> · <a href="/parashat/miketz/">texto da porção</a></span></li>
+</ul>
+
+<footer>Cada estudo segue a ordem do argumento das fontes (Baal HaSulam, Rabash, o <i>Zohar</i> e as aulas de Laitman), em paráfrase com citações breves do hebraico, conferidas com as traduções inglesas do Kabbalah Media e do kabbalah.info. O texto de cada porção, com tradução, transliteração e áudio, está no site <a href="/parashat/" style="color:var(--accent)">Parashat</a>.</footer>
+</div>
+<script src="/assets/marcador.js" defer></script>
+</body>
+</html>

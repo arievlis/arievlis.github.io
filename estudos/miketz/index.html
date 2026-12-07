@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miketz · estudo comentado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral+SC:wght@500;600&display=swap">
+<style>/* Layout: folhas A4 empilhadas; cada item = coluna de número | texto | margem de notas (como a folha de estudo com glosas laterais) */
+:root{
+  --paper:#fbfaf6; --desk:#e9e7e0; --ink:#1f2130; --muted:#5c5f70; --rule:#d6d3c8;
+  --techelet:#284a86; --gold:#8a6a22; --panel:#f1efe7; --v-in:#dfe6f3; --v-out:#f3eadb;
+  --f-body:"Spectral", Georgia, "Times New Roman", serif;
+  --f-sc:"Spectral SC", "Spectral", Georgia, serif;
+  --f-he:"Frank Ruhl Libre", "David", "Times New Roman", serif;
+  --s-0:.82rem; --s-1:.95rem; --s-2:1.06rem; --s-3:1.3rem; --s-4:1.9rem; --s-5:2.8rem;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#171a24; --desk:#0f1118; --ink:#e6e3da; --muted:#a3a5b2; --rule:#343849;
+  --techelet:#9db8ea; --gold:#d1b26a; --panel:#1f2330; --v-in:#26324b; --v-out:#3a3226; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#171a24; --desk:#0f1118; --ink:#e6e3da; --muted:#a3a5b2; --rule:#343849;
+  --techelet:#9db8ea; --gold:#d1b26a; --panel:#1f2330; --v-in:#26324b; --v-out:#3a3226; color-scheme:dark}
+
+body{background:var(--desk); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:24px}
+.book{display:flex; flex-direction:column; gap:28px; align-items:center}
+.sheet{background:var(--paper); width:100%; max-width:210mm; padding:18mm 16mm; box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.06); min-width:0}
+p{margin:0 0 .75em}
+i,em{font-style:italic}
+a{color:var(--techelet)}
+a:focus-visible{outline:2px solid var(--techelet); outline-offset:2px}
+h1,h2,h3{text-wrap:balance; font-weight:500; margin:0}
+
+/* Capa */
+.cover{display:flex; flex-direction:column; gap:18px; padding-block:26mm}
+.eyebrow{font-family:var(--f-sc); letter-spacing:.06em; color:var(--muted); font-size:var(--s-1); margin:0}
+h1{display:flex; flex-direction:column; gap:6px}
+.h1he{font-family:var(--f-he); font-size:var(--s-5); color:var(--techelet); line-height:1.15; font-weight:500}
+.h1pt{font-size:var(--s-4); font-style:italic; font-weight:400}
+.lead{font-size:var(--s-2); color:var(--muted); margin:0}
+.toc{display:flex; flex-wrap:wrap; gap:8px 22px; border-block:1px solid var(--rule); padding-block:12px; font-family:var(--f-sc); letter-spacing:.04em}
+.toc a{text-decoration:none}
+.howto{font-size:var(--s-1); max-width:62ch; margin:0}
+
+h2.plain{font-family:var(--f-sc); font-size:var(--s-3); letter-spacing:.05em; color:var(--techelet); margin-bottom:14px}
+#apres p, #apres li{max-width:68ch; font-size:var(--s-1)}
+
+/* Cabeçalho de capítulo */
+.ch-head{display:grid; grid-template-columns:1fr auto; align-items:end; gap:4px 16px; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:26px}
+.ch-head h2{font-family:var(--f-sc); font-size:var(--s-4); letter-spacing:.04em; grid-column:1; grid-row:1}
+.ch-sub{grid-column:1; margin:0; font-style:italic; color:var(--muted)}
+.ch-he{grid-column:2; grid-row:1 / span 2; font-family:var(--f-he); font-size:var(--s-5); color:var(--gold); line-height:1}
+
+/* Item */
+.item{display:grid; grid-template-columns:4.2rem minmax(0,1fr) 13.5rem; gap:0 18px; padding-block:18px; border-top:1px solid var(--rule)}
+.item:first-of-type{border-top:0}
+.num{display:flex; flex-direction:column; align-items:flex-start; gap:2px; position:sticky; top:12px; align-self:start}
+.num .he{font-family:var(--f-he); font-size:var(--s-3); color:var(--gold); direction:rtl}
+.num .pt{font-family:var(--f-sc); font-size:var(--s-0); letter-spacing:.08em; color:var(--muted)}
+.src-new{color:var(--techelet); font-size:var(--s-1)}
+.main{min-width:0; display:flex; flex-direction:column; gap:14px}
+.lbl{font-family:var(--f-sc); font-size:var(--s-0); letter-spacing:.12em; color:var(--techelet); margin-bottom:6px}
+
+.ari{background:var(--panel); padding:14px 16px 10px; border-radius:2px}
+.pair{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:18px}
+.pt-text p{font-size:var(--s-2); line-height:1.58; font-weight:500}
+.pt-text em{font-weight:500}
+.he-text{font-family:var(--f-he); font-size:1.04rem; line-height:1.75; color:var(--muted); border-inline-start:1px solid var(--rule); padding-inline-start:14px}
+.he-text p{margin:0 0 .6em}
+.srcref{font-family:var(--f-sc); font-size:var(--s-0); letter-spacing:.05em; color:var(--muted); margin:6px 0 0}
+
+.op p{font-size:var(--s-1); line-height:1.66; text-align:justify; hyphens:auto; max-width:70ch}
+.op p + p{text-indent:1.4em}
+.dibur{font-family:var(--f-sc); font-weight:600; letter-spacing:.02em; color:var(--ink)}
+.dibur::after{content:" —"; color:var(--muted)}
+.op em{font-style:italic}
+
+sup.nref{font-size:.68em; line-height:0}
+sup.nref a{text-decoration:none; font-family:var(--f-sc); color:var(--gold); padding:0 1px}
+
+/* Notas laterais */
+.notes{min-width:0; display:flex; flex-direction:column; gap:10px; font-size:var(--s-0); line-height:1.5; color:var(--muted); border-inline-start:1px solid var(--rule); padding-inline-start:12px; align-self:start}
+.notes:empty{border:0}
+.note b{font-family:var(--f-sc); color:var(--gold); margin-inline-end:4px}
+.note:target{background:var(--panel); outline:1px solid var(--gold); outline-offset:3px}
+.note strong{color:var(--ink); font-weight:600}
+
+/* Tabelas */
+.tw{overflow-x:auto; max-width:100%}
+table{border-collapse:collapse; width:100%; font-size:var(--s-0); font-variant-numeric:tabular-nums}
+th,td{text-align:left; padding:6px 8px; border-bottom:1px solid var(--rule); vertical-align:top}
+th{font-family:var(--f-sc); font-weight:600; letter-spacing:.05em; color:var(--techelet); border-bottom:1.5px solid var(--ink)}
+table.lv td,table.lv th{text-align:center}
+table.lv td:first-child,table.lv th:first-child{text-align:left}
+table.lv td em{display:inline-block; background:var(--v-in); padding:1px 6px; border-radius:2px}
+
+/* Figuras */
+.fig{margin:6px 0 0; border:1px solid var(--rule); padding:12px 14px}
+.fig figcaption{font-size:var(--s-1); margin-bottom:8px}
+.fig figcaption .lbl{display:inline; margin-inline-end:8px}
+.figcap{font-size:var(--s-0); color:var(--muted); font-style:italic; margin:8px 0 0}
+.grid5 td{white-space:nowrap}
+.bar{display:inline-block; height:8px; width:calc(var(--w) * .7); max-width:70px; background:var(--techelet); margin-inline-end:8px; vertical-align:middle; opacity:.75}
+.fig svg{width:100%; min-width:520px; height:auto; display:block}
+.fig svg .v-in{fill:var(--v-in); stroke:var(--techelet); stroke-width:1}
+.fig svg .v-out{fill:var(--v-out); stroke:var(--gold); stroke-width:1; stroke-dasharray:4 3}
+.fig svg .t-h{fill:var(--ink); font:600 14px var(--f-sc); letter-spacing:.04em}
+.fig svg .t-v{fill:var(--ink); font:600 13px var(--f-body)}
+.fig svg .t-l{fill:var(--muted); font:italic 12px var(--f-body)}
+.fig svg .t-s{fill:var(--muted); font:12px var(--f-body)}
+.fig svg.yod{min-width:0; max-width:620px}
+.fig svg .yod-body{fill:var(--techelet)}
+.fig svg .yod-kotz{fill:var(--gold)}
+.fig svg .ring{fill:none; stroke:var(--gold); stroke-width:1; stroke-dasharray:3 3}
+.fig svg .lead{stroke:var(--gold); stroke-width:1}
+.fig svg .lead2{stroke:var(--muted); stroke-width:1}
+.fig svg .t-k{fill:var(--gold); font:600 14px var(--f-sc); letter-spacing:.03em}
+.fig svg .t-he{fill:var(--techelet); font:500 40px var(--f-he)}
+.fig svg .cut{stroke:var(--techelet); stroke-width:2}
+
+/* Tela estreita */
+@media (max-width:760px){
+  .sheet{padding:22px 18px}
+  .item{grid-template-columns:minmax(0,1fr); gap:10px}
+  .num{position:static; flex-direction:row; align-items:baseline; gap:10px}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .he-text{border-inline-start:0; padding-inline-start:0; border-top:1px solid var(--rule); padding-top:10px}
+  .notes{border-inline-start:2px solid var(--rule)}
+  .ch-he{font-size:var(--s-4)}
+  .h1he{font-size:2.2rem}
+}
+
+/* Impressão / PDF */
+@page{size:A4; margin:16mm 14mm 18mm}
+@media print{
+  :root{--paper:#fff; --desk:#fff; --ink:#111; --muted:#444; --panel:#f3f2ee}
+  body{padding:0; background:#fff; font-size:10.5pt}
+  .book{gap:0}
+  .sheet{box-shadow:none; padding:0; max-width:none; break-before:page}
+  .sheet:first-child{break-before:auto}
+  .num{position:static; flex-direction:column; align-items:flex-start; gap:2px}
+  .item{grid-template-columns:3.6rem minmax(0,1fr) 11.5rem; break-inside:auto}
+  .ari,.fig,.note,tr{break-inside:avoid}
+  .toc{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.subt{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; margin:0; font-style:italic; color:var(--muted); font-size:var(--s-1)}
+.he-s{font-family:var(--f-he); font-style:normal; color:var(--gold)}
+.srcline{font-family:var(--f-sc); font-size:var(--s-0); letter-spacing:.05em; color:var(--muted); margin:-12px 0 8px}
+sup.op-m{font-family:var(--f-he); font-size:.72em; line-height:0; color:var(--gold); font-weight:700; padding:0 1px}
+sup.op-m a{color:inherit; text-decoration:none}
+.opl{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
+.opl li{display:grid; grid-template-columns:1.8rem minmax(0,1fr); gap:10px; align-items:start}
+.op-b{font-family:var(--f-he); font-weight:700; font-size:1.05rem; color:var(--gold); text-decoration:none; text-align:center; border:1px solid var(--rule); border-radius:2px; line-height:1.6}
+.opl li:target .op-c{background:var(--panel); outline:1px solid var(--gold); outline-offset:4px}
+.op-c p{margin:0 0 .55em}
+.op-c p + p{text-indent:1.4em}
+.op .dibur{display:inline}
+.cont{font-style:italic; color:var(--muted)}
+.key{margin:4px 0 0; border:1px solid var(--rule); padding:12px 14px}
+.key figcaption{font-size:var(--s-1); margin-bottom:8px}
+.key figcaption .lbl{display:inline; margin-inline-end:8px}
+.keyt td.c{font-family:var(--f-he); color:var(--gold); text-align:center; white-space:nowrap}
+.fig svg{min-width:0}
+.colophon{font-size:var(--s-0); color:var(--muted); border-top:1px solid var(--rule); padding-top:10px; margin-top:18px}
+
+.hp p{font-size:var(--s-1); line-height:1.68; text-align:justify; hyphens:auto; max-width:70ch; margin:0 0 .7em}
+.hp p + p{text-indent:1.4em}
+.hp-t{font-style:normal; color:var(--techelet); font-family:var(--f-sc); letter-spacing:.02em; margin-bottom:8px}
+.hp-ch{font-family:var(--f-sc); font-size:var(--s-3); color:var(--ink); margin:26px 0 4px; display:flex; gap:12px; align-items:baseline; border-bottom:1px solid var(--rule); padding-bottom:6px}
+.hp-lead{max-width:70ch; margin:8px 0 6px 5.6rem}
+.hp-lead p{font-size:var(--s-1); line-height:1.66}
+.hp-quote{font-style:italic; color:var(--muted)}
+.op-intro{border-left:2px solid var(--gold);padding-left:12px;margin:0 0 14px}
+.op-intro p{font-size:var(--s-1);line-height:1.66;margin:0 0 .6em;max-width:70ch}
+.dh{font-family:var(--f-sc); font-weight:600; color:var(--techelet)}
+.qa-list{display:flex; flex-direction:column}
+.qa-row{display:grid; grid-template-columns:2.4rem minmax(0,15rem) minmax(0,1fr); gap:4px 16px; padding:9px 0; border-bottom:1px solid var(--rule); font-size:var(--s-1); line-height:1.55}
+.qa-n{font-family:var(--f-sc); color:var(--gold); font-variant-numeric:tabular-nums}
+.qa-t b{font-weight:600}
+.qa-t i{color:var(--muted)}
+.qa-t .he-s{display:block}
+.qa-q{font-style:italic}
+.qa-ref{font-family:var(--f-sc); font-size:var(--s-0); color:var(--techelet); white-space:nowrap; margin-inline-start:4px}
+.qa-ref::before{content:"→ "}
+.qa-note{font-size:var(--s-0); color:var(--muted); margin:10px 0 0; max-width:70ch}
+.qa-notes{margin-top:22px; border-top:1px solid var(--rule); padding-top:10px; display:flex; flex-direction:column; gap:8px; font-size:var(--s-0); color:var(--muted)}
+.qa-notes .note b{font-family:var(--f-sc); color:var(--gold); margin-inline-end:4px}
+.qa-end{text-align:center; font-family:var(--f-sc); color:var(--muted); margin-top:20px}
+@media (max-width:760px){ .qa-row{grid-template-columns:2rem minmax(0,1fr)} .qa-a{grid-column:2} .hp-lead{margin-left:0} }
+@media print{ .qa-row{break-inside:avoid} .hp-ch{break-after:avoid} }
+
+
+/* Estudo comentado: passos do argumento, citações e blocos de comentário */
+.lead-p{font-size:var(--s-2); color:var(--muted); max-width:68ch; margin:0 0 18px}
+.lead-p b{font-family:var(--f-sc); font-weight:600; color:var(--techelet); letter-spacing:.03em}
+.block{margin:22px 0 0}
+.prose + .tw, .tw + .prose{margin-top:14px}
+.tw + .prose p{margin-top:14px}
+.block > .lbl{border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:12px}
+.prose p, .prose li{font-size:var(--s-1); line-height:1.66; max-width:72ch}
+.prose ul,.prose ol{padding-inline-start:1.3em; margin:0 0 .8em}
+.prose li{margin-bottom:.45em}
+.prose li strong, .prose p strong{font-weight:600}
+.step{display:grid; grid-template-columns:3.2rem minmax(0,1fr); gap:0 16px; padding-block:12px; border-top:1px solid var(--rule)}
+.step:first-of-type{border-top:0}
+.step .sn{font-family:var(--f-sc); font-size:var(--s-3); color:var(--gold); line-height:1.2; font-variant-numeric:tabular-nums}
+.step .sb{min-width:0; display:flex; flex-direction:column; gap:10px}
+.step .sb p{font-size:var(--s-1); line-height:1.66; text-align:justify; hyphens:auto; max-width:72ch; margin:0}
+.step .st{font-family:var(--f-sc); font-weight:600; letter-spacing:.02em; color:var(--ink)}
+.step ul{margin:0; padding-inline-start:1.2em; font-size:var(--s-1)}
+.quote{background:var(--panel); padding:12px 16px; border-radius:2px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:center; margin:0}
+.quote .q-pt{font-size:var(--s-2); font-style:italic; line-height:1.5; margin:0}
+.quote .q-he{font-family:var(--f-he); font-size:1.12rem; line-height:1.7; color:var(--techelet); margin:0; border-left:1px solid var(--rule); padding-left:14px}
+.subhead{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 16px; margin:30px 0 12px; border-bottom:1.5px solid var(--ink); padding-bottom:6px}
+.subhead h3{font-family:var(--f-sc); font-size:var(--s-3); letter-spacing:.03em; margin:0}
+.subhead .he{font-family:var(--f-he); font-size:var(--s-3); color:var(--gold)}
+td.he,th.he{font-family:var(--f-he); font-size:1.02rem; color:var(--techelet); white-space:nowrap}
+td.num{font-family:var(--f-sc); color:var(--gold); white-space:nowrap}
+.sheet h3.blockh{font-family:var(--f-sc); font-size:var(--s-2); letter-spacing:.04em; color:var(--techelet); margin:26px 0 10px}
+.colophon{font-size:var(--s-0); color:var(--muted); border-top:1px solid var(--rule); padding-top:10px; margin-top:18px}
+@media (max-width:760px){
+  .quote{grid-template-columns:minmax(0,1fr)}
+  .quote .q-he{border-left:0; padding-left:0; border-top:1px solid var(--rule); padding-top:8px}
+  .step{grid-template-columns:2.2rem minmax(0,1fr); gap:0 10px}
+  td.he{white-space:normal}
+}
+@media print{.quote,.step{break-inside:avoid} .subhead{break-after:avoid}}
+</style>
+</head>
+<body>
+<nav class="site-nav" style="max-width:210mm;margin:0 auto 12px;font-family:'Spectral SC',Georgia,serif;letter-spacing:.05em"><a href="../../" style="color:inherit;text-decoration:none">← Arquivo · início</a> · <a href="../" style="color:inherit;text-decoration:none">Estudos da parashá</a></nav>
+<main class="book">
+<div class="sheet cover">
+  <p class="eyebrow">Parashat Miketz · Rabash, com o <i>Zohar</i> · sábado de Chanucá</p>
+  <h1><span lang="he" dir="rtl" class="h1he">מִקֵּץ</span><span class="h1pt">Miketz · ao fim de dois anos</span></h1>
+  <p class="lead">Gn 41:1 a 44:17 — estudo comentado a partir de três textos de Rabash: "Miketz", "Viu Jacó que havia grão" e "Por que a Torá se chama linha do meio" (1990)</p>
+  <nav class="toc"><a href="#como-ler">Como ler</a><a href="#p1">1 · José sai do poço</a><a href="#p2">2 · &quot;Viu Jacó que havia grão no Egito&quot;</a><a href="#p3">3 · &quot;Quem vê e não vê&quot; (artigo 12, 1990)</a><a href="#p4">4 · A luz de Chanucá (artigo 12, 1990, continuação)</a></nav>
+  <p class="howto"><b>Como ler.</b> Cada parte abre com a tese. Segue o argumento em passos numerados, na ordem da fonte; as passagens-chave aparecem em painel, com a tradução à esquerda e o hebraico à direita. Fecham cada parte o comentário e, onde o inglês do Kabbalah Media diverge do hebraico, a nota de cotejo.</p>
+  <p class="howto"><b>Escopo.</b> Não é tradução integral: as fontes vêm em paráfrase, com citações breves do original. Textos-base na biblioteca digital Kabbalah Media: <a href="https://kabbalahmedia.info/he/sources/WMnA6BH1"><i>Notas</i> 703</a>, <a href="https://kabbalahmedia.info/he/sources/QqnsrQVw"><i>Notas</i> 362</a> e o <a href="https://kabbalahmedia.info/he/sources/fRA8LXdh">artigo 12 de Rabash (1990)</a>. O texto da porção, com tradução e áudio, está na <a href="/parashat/miketz/">página de Miketz</a>. Versão para impressão: <a href="miketz-estudo.pdf">PDF</a>.</p>
+</div>
+
+<div class="sheet"><section class="chapter" id="como-ler"><header class="ch-head"><h2>Como ler</h2></header>
+<div class="prose"><p>A porção Miketz (Gn 41:1 a 44:17) conta a saída de José da prisão, os sonhos do Faraó, a subida de José a governador do Egito e a primeira descida dos irmãos para comprar grão. Neste ano ela é lida no sábado de Chanucá. Para Miketz não há coletânea de fontes da Bnei Baruch (como a de Vayeshev) nem aula recente de Laitman sobre a porção; o estudo segue por isso três textos de Rabash ligados diretamente a ela. O centro é o artigo "Por que a Torá se chama linha do meio, no trabalho – 1" (1990, nº 12), que parte de um trecho do <em>Zohar</em> sobre Miketz e termina na luz de Chanucá.</p></div>
+<section class="block prose"><div class="lbl">As fontes</div><div class="tw"><table>
+<thead><tr><th>Parte</th><th>Fonte</th><th>Versículos</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Rabash, <em>Notas</em> 703, "Miketz", com o <em>Zohar</em>, Miketz</td><td>Gn 41:14</td></tr>
+<tr><td class="num">2</td><td>Rabash, <em>Notas</em> 362, "Viu Jacó que havia grão" (sábado de Chanucá, 1965)</td><td>Gn 42:1</td></tr>
+<tr><td class="num">3–4</td><td>Rabash, artigo 12 (1990), com o <em>Zohar</em>, Miketz, item 238</td><td>—</td></tr>
+</tbody>
+</table></div></section>
+<section class="block prose"><div class="lbl">Termos</div><ul>
+<li><strong><em>Klipá</em>.</strong> "Casca": a força que retém a luz para si e separa o homem do Criador. Seu oposto é a <em>kedushá</em>, santidade.</li>
+<li><strong>Correção e objetivo da criação.</strong> O objetivo (<em>matrat ha-beriá</em>) é que as criaturas recebam o bem e o prazer. A correção (<em>tikkun ha-beriá</em>) é a condição para isso: só se recebe com intenção de dar, para que não haja "pão da vergonha".</li>
+<li><strong>Chassadim e Chochmá.</strong> A luz das bondades (<em>or chassadim</em>) é a da correção, a que se recebe nos recipientes de dar. A luz da sabedoria (<em>or chochmá</em>) é a do objetivo, a que se recebe nos recipientes de receber.</li>
+<li><strong>Linhas.</strong> Direita, esquerda e meio são relativos: o mesmo estado é "direita" diante de um mais baixo e "esquerda" diante de um mais alto. A linha do meio reúne as duas, e o <em>Zohar</em> a chama "Torá".</li>
+</ul><p><strong>Observação.</strong> Não é tradução integral. Os textos vêm em paráfrase, com citações breves do hebraico; cada citação foi conferida com a tradução inglesa do Kabbalah Media. Onde o inglês diverge do sentido, o estudo anota e mantém a leitura do hebraico.</p></section>
+</section></div>
+<div class="sheet"><section class="chapter" id="p1"><header class="ch-head"><h2>José sai do poço</h2><p class="ch-sub">Parte 1 · Gn 41:14</p></header>
+<p class="lead-p"><strong>Tese.</strong> José esteve duas vezes no poço. A primeira prisão é a do ambiente: trabalha-se porque os outros trabalham. Só uma luz maior mostra a segunda, a <em>klipá</em> de verdade; e é então que a oração se torna verdadeira e é atendida.</p>
+<section class="block prose"><div class="lbl">O argumento</div><div class="step"><div class="sn">1</div><div class="sb"><p><span class="st">O <em>Zohar</em>.</span> Rabi Shimon diz que, até o episódio com a mulher de Potifar, José não se chamava "justo"; depois que guardou a aliança, passou a se chamar assim. E o que antes estava no poço se elevou: <em>va-yeritzuhu min ha-bor</em> (וַיְרִיצֻהוּ מִן הַבּוֹר), "e fizeram-no sair às pressas do poço" (Gn 41:14). Saiu da <em>klipá</em> e foi coroado com o "poço de águas vivas", que é a <em>Shechiná</em>.</p></div></div><div class="step"><div class="sn">2</div><div class="sb"><p><span class="st">A pergunta.</span> Se pelo próprio ato ele mereceu o nome de justo, por que precisou antes estar na prisão, que é <em>klipá</em>, para subir à santidade? Não deveria ter entrado nela logo?</p></div></div><div class="step"><div class="sn">3</div><div class="sb"><p><span class="st">Dois poços.</span> Houve duas prisões. A dos irmãos: <em>va-yashlichu oto ha-bora</em> (וַיַּשְׁלִכוּ אֹתוֹ הַבֹּרָה), "e o lançaram no poço" (Gn 37:24). E a do chefe da guarda, de onde o tiraram às pressas.</p></div></div><div class="step"><div class="sn">4</div><div class="sb"><p><span class="st">O que é o poço.</span> No sentido do trabalho, o poço é a prisão: estar sob o domínio da inclinação má, preso a ela, sem poder sair do seu poder.</p></div></div><div class="step"><div class="sn">5</div><div class="sb"><p><span class="st">A primeira prisão.</span> José honrou o pai, e pela luz desse mandamento viu que estava preso, porque no escuro não se vê a verdade. Mas essa prisão era "pelos irmãos": ele via que andava no caminho do Criador, mas o que o obrigava ao trabalho era o ambiente. Estava preso ao ambiente.</p><figure class="quote"><p class="q-pt">porque no tempo da escuridão não se vê a verdade</p><p class="q-he" dir="rtl" lang="he">כי בזמן החושך לא רואים את האמת</p></figure></div></div><div class="step"><div class="sn">6</div><div class="sb"><p><span class="st">A segunda prisão.</span> Quando o homem recebe uma luz maior, vê que não está na prisão "de Israel", mas sob o domínio da <em>klipá</em> propriamente. Por isso, depois que mereceu o nome de justo, José viu que era Potifar quem o prendera, e que aquilo era <em>klipá</em> de verdade. Só então há lugar para a oração.</p></div></div><div class="step"><div class="sn">7</div><div class="sb"><p><span class="st">A oração verdadeira.</span> Quanto mais o homem vê que precisa da ajuda do Criador para o necessário, e não para o supérfluo, mais verdadeira é a oração. Por isso é aceita, e o Criador o tira da prisão: ele passa a estar "entre os que recebem a face da <em>Shechiná</em>".</p><figure class="quote"><p class="q-pt">não para o supérfluo, só para o necessário</p><p class="q-he" dir="rtl" lang="he">לא למותרות רק להכרחיות</p></figure></div></div></section>
+<section class="block prose"><div class="lbl">Comentário</div><p>A sequência explica por que a subida passa pela descida. O primeiro poço é confortável à sua maneira: o ambiente sustenta o trabalho, e o homem não sabe que está preso. O segundo é o reconhecimento de que a prisão é interior. Só esse segundo poço produz uma oração "pelo necessário", e por isso só dele se sai "às pressas", direto ao governo do Egito.</p><p><strong>Cotejo.</strong> O hebraico diz que a primeira prisão era "pelos irmãos, que são <em>Yisre'elim</em>"; o inglês traduz <em>Israelis</em>, o que pode soar como nacionalidade. Rabash fala do ambiente dos que andam no caminho do Criador; mantive "de Israel". O hebraico remete ao <em>Zohar</em>, Miketz, folha 194b; o inglês, ao item 35 da edição do Sulam. É a mesma passagem, em numerações diferentes.</p></section>
+</section></div>
+<div class="sheet"><section class="chapter" id="p2"><header class="ch-head"><h2>"Viu Jacó que havia grão no Egito"</h2><p class="ch-sub">Parte 2 · Gn 42:1</p></header>
+<p class="lead-p"><strong>Tese.</strong> Abraão capinou, Isaac semeou, Jacó é a colheita amontoada. Por isso só sobre Jacó o Criador "estava de pé". A nota de Rabash deixa três perguntas e não as responde.</p>
+<section class="block prose"><div class="lbl">O argumento</div><div class="step"><div class="sn">1</div><div class="sb"><p><span class="st">O versículo e o <em>midrash</em>.</span> <em>Va-yar Ya'akov ki yesh shever be-Mitzrayim</em> (וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם), "viu Jacó que havia grão no Egito" (Gn 42:1). O <em>Midrash Tanchuma</em> liga o versículo a <em>ashrei she-El Ya'akov be-ezro</em> (אַשְׁרֵי שֶׁאֵל יַעֲקֹב בְּעֶזְרוֹ), "feliz aquele que tem o Deus de Jacó por ajuda" (Sl 146:5). Por que "de Jacó", e não de Abraão ou de Isaac? Porque só sobre Jacó o Criador "estava de pé": <em>ve-hiné HaShem nitzav alav</em> (וְהִנֵּה ה׳ נִצָּב עָלָיו), "e eis que o Senhor estava de pé sobre ele" (Gn 28:13).</p></div></div><div class="step"><div class="sn">2</div><div class="sb"><p><span class="st">A parábola de Rabi Simon.</span> O rei não fica de pé sobre o seu campo quando é semeado, nem quando é arado, nem quando é capinado; só quando o grão está amontoado na eira. Abraão capinou: <em>kum hit'halech ba-aretz</em>, "levanta-te, percorre a terra" (Gn 13:17). Isaac semeou: <em>va-yizra Yitzchak</em>, "e semeou Isaac" (Gn 26:12). Jacó é o monte de grão: <em>kodesh Yisrael la-HaShem reshit tevu'atô</em>, "Israel é santo ao Senhor, primícias da sua colheita" (Jr 2:3).</p><figure class="quote"><p class="q-pt">o Santo não estava de pé nem sobre Abraão, nem sobre Isaac, mas sobre Jacó</p><p class="q-he" dir="rtl" lang="he">לא נצב הקדוש ברוך הוא לא על אברהם, לא על יצחק, אלא על יעקב</p></figure></div></div><div class="step"><div class="sn">3</div><div class="sb"><p><span class="st">As perguntas de Rabash.</span> (1) Por que justamente Jacó é chamado grão? (2) Que relação há entre a parábola e a conclusão de que o Criador estava de pé só sobre Jacó? (3) O que quer dizer "estar de pé sobre ele", se o Criador também falou várias vezes com Abraão (<em>ani HaShem asher hotzeticha me-Ur Kasdim</em>, "Eu sou o Senhor que te tirei de Ur dos Caldeus", Gn 15:7) e com Isaac (<em>al tered Mitzráyma</em>, "não desças ao Egito", Gn 26:2)? Qual é a importância de dizê-lo de Jacó, no sonho?</p></div></div></section>
+<section class="block prose"><div class="lbl">Comentário</div><p>A nota foi dita no sábado de Chanucá de 1965, em Kfar Saba, e termina nas perguntas, tanto no hebraico quanto no inglês. Uma leitura possível, que é minha e não de Rabash, vem do próprio léxico das linhas usado em Vayeshev: Abraão é a direita, Isaac a esquerda, Jacó a linha do meio. Capinar e semear são trabalhos que ainda não mostram o fruto; só a linha do meio, que reúne as duas, produz o "monte de grão" sobre o qual o Rei pode estar. É também o tema da parte seguinte: só a linha do meio deixa ver "a glória do seu Senhor".</p></section>
+</section></div>
+<div class="sheet"><section class="chapter" id="p3"><header class="ch-head"><h2>"Quem vê e não vê" (artigo 12, 1990)</h2><p class="ch-sub">Parte 3</p></header>
+<p class="lead-p"><strong>Tese.</strong> Quem fica só na direita (dar) tem a correção sem o objetivo; quem fica só na esquerda (sabedoria) tem o objetivo sem poder usá-lo. Só a linha do meio, que o <em>Zohar</em> chama "Torá", junta os dois e revela a glória do Criador.</p>
+<section class="block prose"><div class="lbl">O argumento</div><div class="step"><div class="sn">1</div><div class="sb"><p><span class="st">O <em>Zohar</em>.</span> No <em>Zohar</em>, Miketz (item 238): cada dia, quando sobe a luz, um pássaro desperta numa árvore do Jardim do Éden e chama três vezes, e o arauto proclama: "Quem de vós vê e não vê? Os que estão no mundo e não sabem por que estão, não olham a glória do seu Senhor; a Torá está diante deles, e não se empenham nela. Melhor lhes fora não ter sido criados."</p></div></div><div class="step"><div class="sn">2</div><div class="sb"><p><span class="st">O Sulam.</span> "Ver" é o segredo da <em>chochmá</em>. Os que estão presos à esquerda sem a direita "veem e não veem": a sabedoria da esquerda não brilha sem a veste das bondades da direita. Os que estão na direita sem a esquerda "estão no mundo e não sabem por quê": têm existência pelas bondades, mas falta-lhes a cabeça. A Torá é a linha do meio, <em>Zeir Anpin</em>, que une as duas.</p><figure class="quote"><p class="q-pt">a luz da sabedoria não pode brilhar para os de baixo sem a veste da luz das bondades</p><p class="q-he" dir="rtl" lang="he">אין אור החכמה יכולה להאיר לתחתונים בלי לבוש של אור דחסדים</p></figure></div></div><div class="step"><div class="sn">3</div><div class="sb"><p><span class="st">As perguntas.</span> Por que os da direita, que trabalham só para dar ao Criador e vivem de aumentar a honra do Céu, "não olham a glória do seu Senhor"? E por que os que já chegaram à sabedoria, que é o objetivo da criação, também não?</p></div></div><div class="step"><div class="sn">4</div><div class="sb"><p><span class="st">Objetivo e correção.</span> O objetivo da criação é que as criaturas recebam o bem e o prazer, e sintam que o Criador faz bem a elas e aos outros. A correção é que esse prazer não brilhe sobre o desejo de receber para si, mas só quando se pode receber com intenção de dar, para que não haja vergonha. Até lá, o mundo se sustenta com uma "luz fininha" (<em>nehiru dakik</em>), que caiu às <em>klipot</em> pela quebra dos recipientes.</p></div></div><div class="step"><div class="sn">5</div><div class="sb"><p><span class="st">Direita e esquerda são relativas.</span> Diante dos que estão longe da Torá, quem a cumpre na ação é "direita"; diante dos que querem a intenção de dar, a ação sozinha é "uma linha" ou "esquerda". Do ponto de vista de quem trabalha, a ação é a sua inteireza, e por ela ele agradece: é a direita. Quando passa à intenção e vê que não consegue sair do receber para si, sente a falta: é a esquerda, "a mão fraca" (<em>yad kehá</em>), que precisa de ajuda, e o lugar da oração.</p></div></div><div class="step"><div class="sn">6</div><div class="sb"><p><span class="st">As bondades.</span> Quando o Criador o ajuda e ele consegue dar com intenção de dar, ao menos nos atos de dar, isso é "direita" em relação ao estado anterior: a luz das bondades, a correção da criação. Mas, diante do objetivo, ainda é falta.</p></div></div><div class="step"><div class="sn">7</div><div class="sb"><p><span class="st">A sabedoria e a guarda.</span> Quem chega à luz da sabedoria, o objetivo, também está "na esquerda, que precisa de correção": receber o prazer contraria por natureza a intenção de dar, e é preciso guardá-la. Daí a linha do meio: as bondades atraídas depois da sabedoria, que incluem as duas. Isso é a Torá.</p></div></div><div class="step"><div class="sn">8</div><div class="sb"><p><span class="st">As respostas.</span> Os da direita fizeram tudo, mas falta o principal: a revelação da divindade às criaturas, que é a "glória do seu Senhor". Os da esquerda já atraíram a sabedoria, mas não a podem usar sem a veste das bondades, e por isso também não a veem. Só quem "se empenha na Torá", a linha do meio, vê. É o que o <em>Zohar</em> chama "a Torá, Israel e o Santo são um".</p></div></div></section>
+<section class="block prose"><div class="lbl">Comentário</div><p>O artigo inverte a expectativa: os que só dão não estão no alto da escada. Dar é a correção, não o objetivo; o objetivo é receber, e receber exige uma segunda correção, a linha do meio. A ligação com Miketz é o próprio trecho do <em>Zohar</em>: José passa de quem "vê em sonho" ao que governa a distribuição do grão, isto é, de ver a ter o que dar.</p></section>
+</section></div>
+<div class="sheet"><section class="chapter" id="p4"><header class="ch-head"><h2>A luz de Chanucá (artigo 12, 1990, continuação)</h2><p class="ch-sub">Parte 4</p></header>
+<p class="lead-p"><strong>Tese.</strong> A vela de Chanucá fica à esquerda e não se pode usar a sua luz: é sabedoria sem bondades, um milagre "espiritual". A vela do sábado, linha do meio, é para uso, e por isso tem precedência.</p>
+<section class="block prose"><div class="lbl">O argumento</div><div class="step"><div class="sn">1</div><div class="sb"><p><span class="st">A vela à esquerda.</span> Num artigo anterior (nº 11, 1990), Rabash explicou que a vela de Chanucá se põe à esquerda e que é proibido usar a sua luz. A esquerda, a sabedoria, já foi atraída, mas sem a linha do meio a luz não brilha a ponto de se poder usá-la: falta a veste das bondades.</p></div></div><div class="step"><div class="sn">2</div><div class="sb"><p><span class="st">Purim.</span> Em Purim atraíram a luz das bondades, a direita, <em>divrei ha-tzomot ve-za'akatam</em>, "pelas palavras dos jejuns e do seu clamor" (Est 9:31), como se explica no fim de uma das partes do <em>Talmud Eser HaSefirot</em>.</p></div></div><div class="step"><div class="sn">3</div><div class="sb"><p><span class="st"><em>Chanu-ko</em>.</span> Em Chanucá estavam inteiros na direita; ao passar à esquerda para atrair a sabedoria, já não tinham as bondades da direita. O nome se lê <em>chanu-ko</em>, "descansaram aqui": o milagre foi a direita completa; a esquerda não estava completa, porque faltava a linha do meio, a Torá.</p><figure class="quote"><p class="q-pt">que o milagre de Chanucá foi sobre a direita</p><p class="q-he" dir="rtl" lang="he">שנס חנוכה היה על ימין</p></figure></div></div><div class="step"><div class="sn">4</div><div class="sb"><p><span class="st">A vela do sábado.</span> O sábado é a linha do meio, e por isso as suas velas são para uso: é a "paz da casa", <em>be-chochmá yibané bayit</em>, "com sabedoria se constrói a casa" (Pv 24:3). Daí a regra: entre a vela do sábado e a de Chanucá, a do sábado vem primeiro (Shabat 23b). O sábado é <em>Yesod</em>, a linha do meio que dá à <em>Malchut</em>, chamada "casa"; por isso se diz "sábado de paz".</p></div></div><div class="step"><div class="sn">5</div><div class="sb"><p><span class="st">Um milagre espiritual.</span> O milagre de Chanucá foi sobre os recipientes de dar, que pertencem à boa inclinação, e por isso se chama "espiritual". Os recipientes de receber pertencem à inclinação má; e "amarás o Senhor teu Deus com todo o teu coração", <em>be-chol levavchá</em> (Dt 6:5), quer dizer com as duas inclinações: também os recipientes de receber devem servir ao Céu, recebendo com intenção de dar. Isso, em Chanucá, ainda não tinha descido para uso.</p></div></div></section>
+<section class="block prose"><div class="lbl">Comentário</div><p>O artigo fecha o círculo com Vayeshev: lá José era o <em>Yesod</em>, a linha do meio de baixo, por onde a luz se revela. Aqui o <em>Yesod</em> é o sábado, cuja vela se usa. Miketz cai no sábado de Chanucá: as duas velas acesas lado a lado, a que só se olha e a que ilumina a casa.</p><p><strong>Cotejo.</strong> O hebraico remete o tema de Purim ao "fim da parte 15" do <em>Talmud Eser HaSefirot</em>; o inglês do Kabbalah Media diz "fim da parte 16". Não conferi qual das duas está certa e mantive a referência vaga no texto.</p></section>
+</section></div>
+</main>
+<script src="/assets/marcador.js" defer></script>
+</body>
+</html>
